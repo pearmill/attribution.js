@@ -18,7 +18,8 @@ You can pass the following parameters as part of the `options` object:
 * `trackCookies` – array – cookies to keep track of. A name ending in `*` matches all cookies that start with it: `_ga_*` tracks `_ga_ABC123`. Avoid a bare `*`, which would store every cookie, including session tokens. Default: all cookies under [Supported ad networks](#supported-ad-networks).
 * `trackReferrer` – boolean – whether or not to keep track of the referrer. Default: `true`
 * `ignoreVisitsWithoutUTMParameters` – boolean – whether or not to ignore visits that include neither a `utm_*` parameter nor a click ID (see `clickIdParameters`). Default: `true`
-* `saveVisitsWithOnlyFbclid` – boolean – whether or not to save visits that have Meta's `fbclid` but no `utm_*` parameter or other click ID. Turn it on if your Meta ads don't use UTM parameters. Visits from organic Facebook and Instagram links are then saved too, and count toward `limitVisits`. Default: `false`
+* `saveOrganicClickIds` – boolean – whether or not to also save visits whose only click ID is one that organic links can have (see `organicClickIdParameters`). Turn it on if your ads on those networks don't use UTM parameters. Organic visits from them are then saved too, and count toward `limitVisits`. Default: `false`
+* `organicClickIdParameters` – array – the click IDs that `saveOrganicClickIds` applies to. They also have to be in `trackQueryParameters`. Default: the parameters in the "Click IDs (also organic)" column under [Supported ad networks](#supported-ad-networks).
 * `visitFilterFunction` – function – a function to block or allow tracking. Default: `null`
 * `debug` – boolean – whether or not to log debug information. Default: `false`
 
@@ -35,7 +36,8 @@ Function returns the full settings object.
   "trackCookies": ["_fbc", "_fbp", "..."],
   "trackReferrer": true,
   "ignoreVisitsWithoutUTMParameters": true,
-  "saveVisitsWithOnlyFbclid": false,
+  "saveOrganicClickIds": false,
+  "organicClickIdParameters": ["fbclid", "epik", "..."],
   "visitFilterFunction": null,
   "debug": false
 }
@@ -62,28 +64,28 @@ attribution.settings({
 
 ### Supported ad networks
 
-These are tracked by default. A visit is saved if it has a `utm_*` parameter or one of the click IDs. "Other parameters" are stored, but don't cause a visit to be saved, because they can also appear on visits that aren't ad clicks. For example, Meta adds `fbclid` to organic links too, so **keep using UTM parameters on Meta ads** (or turn on `saveVisitsWithOnlyFbclid`).
+These are tracked by default. A visit is saved if it has a `utm_*` parameter or one of the click IDs in the first column. Click IDs in the "also organic" column can come from links that aren't ads, so they're stored but don't cause a visit to be saved unless you turn on `saveOrganicClickIds`. Until then, **keep using UTM parameters on Meta and Pinterest ads**. "Other parameters" never cause a visit to be saved, so Amazon ads need UTM parameters too.
 
-| Network | Click IDs | Other parameters | Cookies |
-| --- | --- | --- | --- |
-| Google (Ads, Analytics, CM360, DV360) | `gclid`, `gbraid`, `wbraid`, `dclid` | `gclsrc`, `gad_source`, `gad_campaignid`, `srsltid` | `_ga`, `_ga_*`, `_gid`, `_gcl_au`, `_gcl_aw`, `_gcl_dc`, `_gcl_gb`, `_gcl_ag`, `_gcl_gs`, `_gac_*` |
-| Microsoft (Bing) | `msclkid` | `clxid` | `_uetmsclkid`, `_uetclxid`, `_uetvid`, `_uetsid` |
-| Meta (Facebook, Instagram) | | `fbclid` | `_fbc`, `_fbp` |
-| LinkedIn | `li_fat_id` | | `li_fat_id` |
-| TikTok | `ttclid` | | `ttclid`, `_ttp` |
-| AppLovin (Axon) | `aleid`, `alart` | | `_axeid`, `_axart`, `_axwrt`, `axwrt` |
-| OpenAI (ChatGPT) | `oppref` | | `__oppref`, `__obref` |
-| Reddit | `rdt_cid` | | `_rdt_cid`, `_rdt_uuid` |
-| Pinterest | | `epik` | `_epik`, `_derived_epik`, `_pin_unauth` |
-| Snapchat | `ScCid` | | `_scid` |
-| X (Twitter) | `twclid` | | `_twclid`, `_twpid` |
-| Quora | `qclid` | | `quora_qclid` |
-| Nextdoor | `ndclid` | | `ndclid` |
-| Amazon Ads | | `aref` | `amznAref` |
-| Taboola | `tblci` | | |
-| Outbrain | `dicbo` | | `dicbo_id` |
-| Yahoo DSP | `vmcid` | | `vmcid`, `vmuuid` |
-| Yandex | `yclid` | | `_ym_uid` |
+| Network | Click IDs | Click IDs (also organic) | Other parameters | Cookies |
+| --- | --- | --- | --- | --- |
+| Google (Ads, Analytics, CM360, DV360) | `gclid`, `gbraid`, `wbraid`, `dclid` | `srsltid` | `gclsrc`, `gad_source`, `gad_campaignid` | `_ga`, `_ga_*`, `_gid`, `_gcl_au`, `_gcl_aw`, `_gcl_dc`, `_gcl_gb`, `_gcl_ag`, `_gcl_gs`, `_gac_*` |
+| Microsoft (Bing) | `msclkid` | `clxid` | | `_uetmsclkid`, `_uetclxid`, `_uetvid`, `_uetsid` |
+| Meta (Facebook, Instagram) | | `fbclid` | | `_fbc`, `_fbp` |
+| LinkedIn | `li_fat_id` | | | `li_fat_id` |
+| TikTok | `ttclid` | | | `ttclid`, `_ttp` |
+| AppLovin (Axon) | `aleid`, `alart` | | | `_axeid`, `_axart`, `_axwrt`, `axwrt` |
+| OpenAI (ChatGPT) | `oppref` | | | `__oppref`, `__obref` |
+| Reddit | `rdt_cid` | | | `_rdt_cid`, `_rdt_uuid` |
+| Pinterest | | `epik` | | `_epik`, `_derived_epik`, `_pin_unauth` |
+| Snapchat | `ScCid` | | | `_scid` |
+| X (Twitter) | `twclid` | | | `_twclid`, `_twpid` |
+| Quora | `qclid` | | | `quora_qclid` |
+| Nextdoor | `ndclid` | | | `ndclid` |
+| Amazon Ads | | | `aref` | `amznAref` |
+| Taboola | `tblci` | | | |
+| Outbrain | `dicbo` | | | `dicbo_id` |
+| Yahoo DSP | `vmcid` | | | `vmcid`, `vmuuid` |
+| Yandex | `yclid` | `ysclid` | | `_ym_uid` |
 
 Also tracked: `utm_campaign`, `utm_medium`, `utm_source`, `utm_content`, `utm_term`, `utm_id`, `utm_source_platform`, `utm_creative_format`, `utm_marketing_tactic` and `ref`, and the cookies of the discontinued Universal Analytics (`__utm*`) and Google Optimize (`_gaexp`, `_opt_*`).
 
