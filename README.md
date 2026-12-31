@@ -8,7 +8,7 @@ You can read [this short background story](https://github.com/pearmill/attributi
 
 Specifically, this library tracks all UTM parameters (`utm_campaign`, `utm_source`, etc.), the click IDs that ad networks add to your links (`gclid`, `msclkid`, `ttclid`, `li_fat_id`, `aleid`, etc.) and their key first-party cookies (`_fbp`, `_fbc` from Meta, `_ga` from GA, etc.), and saves them to localStorage. You can then retrieve them and pass them along as part of user actions to your internal or external analytics tools.
 
-It supports Google, Microsoft (Bing), Meta, LinkedIn, TikTok, AppLovin, OpenAI (ChatGPT), Reddit, Pinterest, Snapchat, X and more. See [the full list](https://github.com/pearmill/attribution.js/blob/master/API.md#supported-ad-networks).
+It supports Google, Microsoft (Bing), Meta, LinkedIn, TikTok, AppLovin, OpenAI (ChatGPT), Reddit, Pinterest, Snapchat, X and more. See [the full list](https://github.com/pearmill/attribution.js/blob/main/API.md#supported-ad-networks).
 
 ## Getting started
 
@@ -35,13 +35,13 @@ Alternatively, you can embed the script by copy pasting the code below:
 attribution.save();
 ```
 
-This automatically calls the [attribution.save()](https://github.com/pearmill/attribution.js/blob/master/API.md#save) function (in the last line). If you're modifying the settings, call the [attribution.settings()](https://github.com/pearmill/attribution.js/blob/master/API.md#settings) function before the [attribution.save()](https://github.com/pearmill/attribution.js/blob/master/API.md#save) call.
+This automatically calls the [attribution.save()](https://github.com/pearmill/attribution.js/blob/main/API.md#save) function (in the last line). If you're modifying the settings, call the [attribution.settings()](https://github.com/pearmill/attribution.js/blob/main/API.md#settings) function before the [attribution.save()](https://github.com/pearmill/attribution.js/blob/main/API.md#save) call.
 
 ## Usage
 
-In order to actually track a visit, you are to call [attribution.save()](https://github.com/pearmill/attribution.js/blob/master/API.md#save) function.
+In order to actually track a visit, you are to call [attribution.save()](https://github.com/pearmill/attribution.js/blob/main/API.md#save) function.
 
-You can control the parameters the module saves, and how it tracks visits using the [attribution.settings()](https://github.com/pearmill/attribution.js/blob/master/API.md#settings) function.
+You can control the parameters the module saves, and how it tracks visits using the [attribution.settings()](https://github.com/pearmill/attribution.js/blob/main/API.md#settings) function.
 
 ### Example
 
