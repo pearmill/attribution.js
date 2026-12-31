@@ -1,11 +1,26 @@
 name: Test
 
-on: [push]
+on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
-      - uses: stefanoeb/jest-action@master
-
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn test
+      # Has to run before the build, which rewrites the README.
+      - name: Check that the README embed matches attribution.min.js
+        run: yarn check:readme
+      - run: yarn build
+      - name: Check that the committed build output is up to date
+        run: git diff --exit-code -- attribution.min.js README.md
