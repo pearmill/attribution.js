@@ -6,7 +6,5 @@ module.exports = {
 
   coverageDirectory: "coverage",
 
-  // Needs jest 29: the tests replace window.location via `delete`, which the
-  // newer jsdom that ships with jest 30 doesn't allow.
   testEnvironment: "jsdom",
 };
