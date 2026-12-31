@@ -51,26 +51,19 @@ describe("module", () => {
     });
 
     it("save current page in param object correctly.", () => {
-      delete window.location
-      window.location = {
-        search: '?',
-        href: 'https://pearmill.com/'
-      }
+      window.history.pushState(null, '', '/pricing?plan=pro')
 
       const paramObject = attribution.save();
 
       expect(paramObject).toBeTruthy();
       expect(paramObject.page).toBeTruthy();
-      expect(paramObject.page).toEqual(window.location.href);
+      expect(paramObject.page).toEqual(window.location.origin + '/pricing?plan=pro');
     });
 
     it("saves query parameters in param object correctly.", () => {
       const params = { utm_campaign: 'test', utm_source: 'source' };
 
-      delete window.location
-      window.location = {
-        search: '?' + Object.keys(params).map(key => `${key}=${params[key]}`).join('&')
-      }
+      window.history.pushState(null, '', '?' + Object.keys(params).map(key => `${key}=${params[key]}`).join('&'))
 
       const paramObject = attribution.save();
 
