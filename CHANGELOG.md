@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 ### Changed defaults
 
@@ -11,6 +11,7 @@
 
 - Click IDs, campaign parameters and cookies for Google, Microsoft, LinkedIn, TikTok, AppLovin, OpenAI, Reddit, Pinterest, Snapchat, X, Quora, Nextdoor, Amazon, Taboola, Outbrain, Yahoo and Yandex, and the newer `utm_*` parameters.
 - `clickIdParameters` setting.
+- `saveVisitsWithOnlyFbclid` setting, off by default, to also save visits that only have Meta's `fbclid`.
 - `trackCookies` names can end in `*` to match by prefix, like `_ga_*`.
 - Query parameter names match regardless of case.
 

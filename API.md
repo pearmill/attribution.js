@@ -18,6 +18,7 @@ You can pass the following parameters as part of the `options` object:
 * `trackCookies` – array – cookies to keep track of. A name ending in `*` matches all cookies that start with it: `_ga_*` tracks `_ga_ABC123`. Avoid a bare `*`, which would store every cookie, including session tokens. Default: all cookies under [Supported ad networks](#supported-ad-networks).
 * `trackReferrer` – boolean – whether or not to keep track of the referrer. Default: `true`
 * `ignoreVisitsWithoutUTMParameters` – boolean – whether or not to ignore visits that include neither a `utm_*` parameter nor a click ID (see `clickIdParameters`). Default: `true`
+* `saveVisitsWithOnlyFbclid` – boolean – whether or not to save visits that have Meta's `fbclid` but no `utm_*` parameter or other click ID. Turn it on if your Meta ads don't use UTM parameters. Visits from organic Facebook and Instagram links are then saved too, and count toward `limitVisits`. Default: `false`
 * `visitFilterFunction` – function – a function to block or allow tracking. Default: `null`
 * `debug` – boolean – whether or not to log debug information. Default: `false`
 
@@ -34,6 +35,7 @@ Function returns the full settings object.
   "trackCookies": ["_fbc", "_fbp", "..."],
   "trackReferrer": true,
   "ignoreVisitsWithoutUTMParameters": true,
+  "saveVisitsWithOnlyFbclid": false,
   "visitFilterFunction": null,
   "debug": false
 }
@@ -60,7 +62,7 @@ attribution.settings({
 
 ### Supported ad networks
 
-These are tracked by default. A visit is saved if it has a `utm_*` parameter or one of the click IDs. "Other parameters" are stored, but don't cause a visit to be saved, because they can also appear on visits that aren't ad clicks. For example, Meta adds `fbclid` to organic links too, so **keep using UTM parameters on Meta ads** (or add `fbclid` to `clickIdParameters`).
+These are tracked by default. A visit is saved if it has a `utm_*` parameter or one of the click IDs. "Other parameters" are stored, but don't cause a visit to be saved, because they can also appear on visits that aren't ad clicks. For example, Meta adds `fbclid` to organic links too, so **keep using UTM parameters on Meta ads** (or turn on `saveVisitsWithOnlyFbclid`).
 
 | Network | Click IDs | Other parameters | Cookies |
 | --- | --- | --- | --- |
