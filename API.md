@@ -151,7 +151,7 @@ Function returns the parameters object for the current visit.
 }
 ```
 
-`save` and `params` do nothing outside of a browser, such as during server-side rendering: `save` returns `undefined` and `params` returns `null`.
+`save` and `params` do nothing outside of a browser, such as during server-side rendering: `save` returns `undefined` and `params` returns `null`. The package is published as ES modules, so server-side code has to go through a bundler or transpiler to import it.
 
 ## firstClickParams
 

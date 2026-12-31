@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import * as attribution from '../lib';
+import * as attribution from '../attribution';
 import log from '../lib/log';
 
 describe("module without a DOM", () => {
