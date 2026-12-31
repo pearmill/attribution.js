@@ -2,61 +2,35 @@ const TerserPlugin = require('terser-webpack-plugin');
 const path = require('path');
 const libraryName = 'attribution';
 
-let plugins = [];
-
-const baseConfig = {
-  entry: [`./${libraryName}.js`],
-  module: {
-    rules: [
-      {
-        loader:'babel-loader',
-        test: /\.js$/,
-        exclude:  /node_modules/
-      }
-    ]
-  },
-  resolve: {
-    extensions: ['.js']
-  },
-  plugins: plugins
-}
-
-const output = {
-  ...baseConfig,
-  mode: 'development',
-  devtool: false,
-  output: {
-    pathinfo: false,
-    path: path.resolve(__dirname),
-    filename: `${libraryName}.js`
-  }
-}
-
-const minified = {
-  ...baseConfig,
+module.exports = {
   mode: 'production',
+  // The bundle is pasted into arbitrary pages, so webpack's own runtime has to
+  // be ES5 too. Library code is handled by the targets in .babelrc.
+  target: ['web', 'es5'],
+  entry: `./${libraryName}.js`,
   output: {
     path: path.resolve(__dirname),
     filename: `${libraryName}.min.js`
   },
+  module: {
+    rules: [
+      {
+        loader: 'babel-loader',
+        test: /\.js$/,
+        exclude: /node_modules/
+      }
+    ]
+  },
   optimization: {
-    minimize: true,
-    removeEmptyChunks: true,
-    mergeDuplicateChunks: true,
-    providedExports: true,
-    usedExports: true,
     minimizer: [
       new TerserPlugin({
+        extractComments: false,
         terserOptions: {
-          output: {
-            comments: false,
-          },
-        },
-      }),
+          format: {
+            comments: false
+          }
+        }
+      })
     ]
   }
-}
-
-module.exports = [
-  minified
-];
+};
